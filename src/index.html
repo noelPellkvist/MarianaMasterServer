@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mariana Master Server</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="card">
+        <div class="top-bar">
+            <div class="username" id="username"></div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+
+        <h1>Mariana Master Server</h1>
+        <div class="subtitle" id="subtitle">Live server status</div>
+
+        <div id="servers"></div>
+    </div>
+
+    <script>
+        // Fake logged-in user (replace later)
+        const currentUser = "MarianaAdmin";
+        document.getElementById("username").textContent = currentUser;
+
+        function logout() {
+            alert("Logging out...");
+            window.location.href='/login.html';
+        }
+
+        const serverData = [
+            {
+                name: "Atlantic Realm",
+                players: ["Nova", "Kairo", "Luna", "Echo", "Vex"],
+                max: 20
+            },
+            {
+                name: "Pacific Arena",
+                players: ["Blaze", "Iris", "Nyx"],
+                max: 16
+            },
+            {
+                name: "Arctic Outpost",
+                players: ["Frost", "Boreal", "Glacier", "Aurora", "Comet", "Polar"],
+                max: 24
+            }
+        ];
+
+        const container = document.getElementById("servers");
+        const subtitle = document.getElementById("subtitle");
+
+        const totalPlayers = serverData.reduce((sum, s) => sum + s.players.length, 0);
+        subtitle.textContent = `Live server status · Total players: ${totalPlayers}`;
+
+        serverData.forEach(server => {
+            const wrapper = document.createElement("div");
+            wrapper.className = "server";
+
+            const header = document.createElement("div");
+            header.className = "server-header";
+            header.innerHTML = `
+                <div class="server-name">${server.name}</div>
+                <div class="server-count">${server.players.length} / ${server.max}</div>
+            `;
+
+            const players = document.createElement("div");
+            players.className = "players";
+            players.innerHTML = `<ul>${server.players.map(p => `<li>${p}</li>`).join("")}</ul>`;
+
+            header.addEventListener("click", () => {
+                players.classList.toggle("open");
+            });
+
+            wrapper.appendChild(header);
+            wrapper.appendChild(players);
+            container.appendChild(wrapper);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="card">
+        <h1>Welcome back</h1>
+        <div class="subtitle">Sign in to your account</div>
+
+        <form id="loginForm">
+            <div class="field">
+                <label for="username">Username</label>
+                <input type="text" id="username" required>
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+            </div>
+
+            <div class="actions">
+                <button type="submit">Sign in</button>
+                <button
+                    type="button"
+                    class="secondary"
+                    onclick="window.location.href='/register.html'">
+                    Create an account
+                </button>
+            </div>
+        </form>
+
+        <div id="message"></div>
+    </div>
+
+    <script>
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+            const message = document.getElementById("message");
+
+            if (username === "admin" && password === "password") {
+                message.style.color = "#22c55e";
+                message.textContent = "Login successful!";
+                window.location.href='/index.html';
+            } else {
+                message.style.color = "#ef4444";
+                message.textContent = "Invalid username or password";
+            }
+        });
+    </script>
+</body>
+</html>
